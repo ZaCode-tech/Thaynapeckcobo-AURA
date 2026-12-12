@@ -11,7 +11,7 @@
 <meta property="og:title" content="Thayná Peck Cobo (Tyna) | Maquiadora Profissional – RJ">
 <meta property="og:description" content="Maquiagem para campeonatos (bodybuilder makeup), social, eventos e artística no Rio de Janeiro.">
 <meta property="og:image" content="https://zacode-tech.github.io/img/thayna.jpg">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#0a0908">
 <script>try{var t=localStorage.getItem("tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="img/favicon.png">
 <link rel="canonical" href="https://zacode-tech.github.io/">
@@ -65,146 +65,333 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=JetBrains+Mono:wght@400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<!-- Preloader Editorial -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader-inner">
+    <img src="img/brush.png" alt="" class="preloader-brush" onerror="this.remove()">
+    <span class="preloader-title">Thayná Peck Cobo</span>
+    <span class="preloader-sub">Makeup Artist · RJ</span>
+    <div class="preloader-bar"><span id="preloader-fill"></span></div>
+  </div>
+</div>
+
+<!-- SVG Liquid Distortion Filter (Desktop) -->
+<svg class="svg-defs" aria-hidden="true" width="0" height="0">
+  <defs>
+    <filter id="liquid-distort" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence id="liquid-turb" type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="3" result="noise"/>
+      <feDisplacementMap id="liquid-disp" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div class="progress" id="pg"></div>
 <div class="grain" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"></div>
+<canvas class="shimmer-canvas" id="shimmer-canvas" aria-hidden="true"></canvas>
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-label" id="cursor-label"></span></div>
+<div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
 
 <header class="top" id="top">
-  <a class="brand" href="#inicio"><img src="img/brush.png" alt="" onerror="this.remove()">Thayná Peck Cobo <small>Makeup</small></a>
+  <a class="brand" href="#inicio">
+    <img src="img/brush.png" alt="" onerror="this.remove()">
+    <span>Thayná Peck Cobo <small>Makeup</small></span>
+  </a>
   <div class="acoes">
-  <nav class="nav" aria-label="Principal">
-    <a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#agenda">Agenda</a><a href="#portfolio">Portfólio</a><a href="#feedback">Feedback</a>
-    <a class="btn btn-o" data-mag href="#contato">Agendar</a>
-  </nav>
-  <button class="tema" aria-label="Mudar para tema claro" title="Alternar tema"><svg class="ic sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-  <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    <nav class="nav" aria-label="Principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#processo">Processo</a>
+      <a href="#agenda">Agenda</a>
+      <a href="#portfolio">Portfólio</a>
+      <a href="#feedback">Feedback</a>
+      <a class="btn btn-o ripple-btn" data-mag data-cursor="Agendar" href="#contato">Agendar</a>
+    </nav>
+    <button class="tema" aria-label="Mudar para tema claro" title="Alternar tema">
+      <svg class="ic sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="ic lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </div>
 </header>
+
 <nav class="menu" id="menu" aria-label="Menu" inert>
-  <a style="--i:0" href="#sobre">Sobre</a><a style="--i:1" href="#servicos">Serviços</a><a style="--i:2" href="#agenda">Agenda</a>
-  <a style="--i:3" href="#portfolio">Portfólio</a><a style="--i:4" href="#feedback">Feedback</a><a style="--i:5" href="#contato">Contato</a>
+  <a style="--i:0" href="#sobre">Sobre</a>
+  <a style="--i:1" href="#servicos">Serviços</a>
+  <a style="--i:2" href="#processo">Como funciona</a>
+  <a style="--i:3" href="#agenda">Agenda</a>
+  <a style="--i:4" href="#portfolio">Portfólio</a>
+  <a style="--i:5" href="#feedback">Feedback</a>
+  <a style="--i:6" href="#contato">Contato</a>
 </nav>
 
 <main id="conteudo">
-<section class="hero" id="inicio">
-  <div class="glow" aria-hidden="true"></div>
-  <div class="hero-txt">
-    <p class="label rv">Makeup artist &amp; bodybuilder makeup · RJ</p>
-    <h1><span data-split>Sua beleza merece excelência</span><em data-split>Sua confiança merece destaque.</em></h1>
-    <p class="lead rv">Maquiagens desenvolvidas para realçar sua beleza, respeitando suas características e valorizando sua identidade. Do acabamento impecável à alta durabilidade, cada produção é pensada para proporcionar uma experiência única.
+  <!-- HERO -->
+  <section class="hero snap-sec" id="inicio">
+    <div class="aurora-mesh" aria-hidden="true"></div>
+    <div class="hero-texture" aria-hidden="true"></div>
+    <div class="glow" aria-hidden="true"></div>
+    <div class="hero-grid">
+      <div class="hero-txt">
+        <p class="label typewriter-line"><span id="typewriter-target">Makeup artist &amp; bodybuilder makeup · RJ</span><span class="tw-caret" aria-hidden="true">|</span></p>
+        <h1 class="hero-title">
+          <span class="mask-line"><span data-split>Sua beleza merece excelência</span></span>
+          <em class="mask-line"><span data-split>Sua confiança merece destaque.</span></em>
+        </h1>
+        <p class="lead rv">Maquiagens desenvolvidas para realçar sua beleza, respeitando suas características e valorizando sua identidade. Do acabamento impecável à alta durabilidade, cada produção é pensada para proporcionar uma experiência única.</p>
+        <p class="lead lead-sub rv">Especialista em maquiagem social e maquiagem para atletas, com técnicas que unem sofisticação, resistência e excelência profissional.</p>
+        <div class="cta rv">
+          <a class="btn ripple-btn" data-mag data-cursor="Reservar" href="#contato">Agendar Horário</a>
+          <a class="btn btn-o ripple-btn" data-mag data-cursor="Explorar" href="#portfolio">Conhecer meu trabalho</a>
+        </div>
+      </div>
 
-Especialista em maquiagem social e maquiagem para atletas, com técnicas que unem sofisticação, resistência e excelência profissional.</p>
-    <div class="cta rv">
-      <a class="btn" data-mag href="#contato">Agendar Horário</a>
-      <a class="btn btn-o" data-mag href="#portfolio">Conhecer meu trabalho</a>
+      <div class="arch-wrap rv">
+        <div class="arch tilt-card" data-cursor="Ver">
+          <div class="arch-shimmer" aria-hidden="true"></div>
+          <div class="arch-img ph liquid-target" data-imgs="img/herói.jpg|img/hero.jpg|herói.jpg|hero.jpg" data-parallax role="img" aria-label="Maquiagem de Thayná Peck Cobo"></div>
+          <div class="arch-glass">
+            <span class="arch-tag">Tyna Cobo · RJ</span>
+            <span class="arch-sub">Alta durabilidade &amp; acabamento editorial</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>Maquiagem para campeonatos</span><span>Social</span><span>Eventos</span><span>Artística e editorial</span><span>Bodybuilder makeup</span>
+      <span>Maquiagem para campeonatos</span><span>Social</span><span>Eventos</span><span>Artística e editorial</span><span>Bodybuilder makeup</span>
     </div>
   </div>
-  <div class="arch rv">
-    <div class="arch-img ph" data-imgs="img/herói.jpg|img/hero.jpg|herói.jpg|hero.jpg" data-parallax role="img" aria-label="Maquiagem de Thayná Peck Cobo"></div>
-</section>
 
-<div class="marquee" aria-hidden="true"><div class="track">
-  <span>Maquiagem para campeonatos</span><span>Social</span><span>Eventos</span><span>Artística e editorial</span><span>Bodybuilder makeup</span>
-  <span>Maquiagem para campeonatos</span><span>Social</span><span>Eventos</span><span>Artística e editorial</span><span>Bodybuilder makeup</span>
-</div></div>
+  <!-- SOBRE -->
+  <section class="sobre snap-sec" id="sobre">
+    <div class="sobre-media rvi">
+      <div class="sobre-glow" aria-hidden="true"></div>
+      <div class="sobre-img ph liquid-target tilt-card" data-imgs="img/thayna.jpg|thayna.jpg" data-cursor="Tyna" role="img" aria-label="Thayná Peck Cobo"></div>
+    </div>
+    <div class="sobre-body">
+      <p class="label rv" data-scramble>Sobre</p>
+      <h2 data-split>Transformando beleza em confiança</h2>
+      <p class="rv">Sou Thayná Peck Cobo — também conhecida como Tyna Cobo —, maquiadora profissional no Rio de Janeiro. Uso técnicas que realçam a beleza única de cada cliente, combinando criatividade, precisão e produtos de alta qualidade.</p>
+      <p class="rv">Meu trabalho vai além da maquiagem: é sobre confiança, autoestima e expressão pessoal. No palco, isso vira durabilidade e acabamento que aparece sob qualquer luz.</p>
+      <ul class="stats rv">
+        <li class="glass-pill"><strong data-count="5500" data-prefix="+">0</strong><span>no Instagram</span></li>
+        <li class="glass-pill"><strong>RJ</strong><span>social e eventos</span></li>
+        <li class="glass-pill"><strong>Palco</strong><span>campeonatos</span></li>
+      </ul>
+    </div>
+  </section>
 
-<section class="sobre" id="sobre">
-  <div class="sobre-img rvi ph" data-imgs="img/thayna.jpg|thayna.jpg" role="img" aria-label="Thayná Peck Cobo"></div>
-  <div>
-    <p class="label rv">Sobre</p>
-    <h2 data-split>Transformando beleza em confiança</h2>
-    <p class="rv">Sou Thayná Peck Cobo — também conhecida como Tyna Cobo —, maquiadora profissional no Rio de Janeiro. Uso técnicas que realçam a beleza única de cada cliente, combinando criatividade, precisão e produtos de alta qualidade.</p>
-    <p class="rv">Meu trabalho vai além da maquiagem: é sobre confiança, autoestima e expressão pessoal. No palco, isso vira durabilidade e acabamento que aparece sob qualquer luz.</p>
-    <ul class="stats rv">
-      <li><strong data-count="5500" data-prefix="+">0</strong><span>no Instagram</span></li>
-      <li><strong>RJ</strong><span>social e eventos</span></li>
-      <li><strong>Palco</strong><span>campeonatos</span></li>
+  <!-- SERVIÇOS (Horizontal Scroll + Flip Cards 3D) -->
+  <section class="servicos-sec snap-sec" id="servicos">
+    <div class="servicos-sticky">
+      <div class="servicos-head">
+        <div>
+          <p class="label rv" data-scramble>O que eu faço</p>
+          <h2 data-split>Serviços exclusivos</h2>
+        </div>
+        <p class="servicos-hint rv">Toque ou passe o cursor nos cards para revelar os detalhes de cada produção.</p>
+      </div>
+
+      <div class="h-track" id="h-track">
+        <!-- Card 01 -->
+        <article class="flip-card spot rv" tabindex="0" data-cursor="Detalhes" aria-label="01 Maquiagem para campeonatos">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-bg" style="background-image:url('img/palco-6.jpg')"></div>
+              <div class="flip-overlay"></div>
+              <div class="flip-top">
+                <span class="num">01</span>
+                <span class="badge-pill">Bodybuilder makeup</span>
+              </div>
+              <div class="flip-bottom">
+                <h3>Maquiagem para campeonatos</h3>
+                <span class="flip-cue">Ver especificações ↻</span>
+              </div>
+            </div>
+            <div class="flip-back">
+              <div class="flip-top">
+                <span class="num">01 · Palco</span>
+                <span class="flip-cue">Voltar ↺</span>
+              </div>
+              <h3>Maquiagem para campeonatos</h3>
+              <p class="label sm">Bodybuilder makeup</p>
+              <p>Beleza inesquecível para o dia do palco. Produções que unem delicadeza, emoção e durabilidade. Atendo categorias como Bikini, Fitness Model, Beach Model, Wellness e Body-muscle, com correções como a neutralização da vermelhidão de estrias.</p>
+              <a class="btn btn-o ripple-btn" href="https://wa.me/5521978958048?text=Ol%C3%A1%20Thayn%C3%A1!%20Quero%20saber%20mais%20sobre%20Maquiagem%20para%20campeonatos." target="_blank" rel="noopener">Consultar data ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 02 -->
+        <article class="flip-card spot rv" tabindex="0" data-cursor="Detalhes" aria-label="02 Maquiagem social e eventos">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-bg" style="background-image:url('img/social-1.jpg')"></div>
+              <div class="flip-overlay"></div>
+              <div class="flip-top">
+                <span class="num">02</span>
+                <span class="badge-pill">Festas &amp; formaturas</span>
+              </div>
+              <div class="flip-bottom">
+                <h3>Maquiagem social e eventos</h3>
+                <span class="flip-cue">Ver especificações ↻</span>
+              </div>
+            </div>
+            <div class="flip-back">
+              <div class="flip-top">
+                <span class="num">02 · Social</span>
+                <span class="flip-cue">Voltar ↺</span>
+              </div>
+              <h3>Maquiagem social e eventos</h3>
+              <p class="label sm">Festas &amp; formaturas</p>
+              <p>Realce sua beleza de forma sofisticada e personalizada, perfeita para festas, formaturas e ocasiões marcantes.</p>
+              <a class="btn btn-o ripple-btn" href="https://wa.me/5521978958048?text=Ol%C3%A1%20Thayn%C3%A1!%20Quero%20agendar%20Maquiagem%20social%20e%20eventos." target="_blank" rel="noopener">Agendar social ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 03 -->
+        <article class="flip-card spot rv" tabindex="0" data-cursor="Detalhes" aria-label="03 Maquiagem artística e editorial">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-bg" style="background-image:url('img/3.jpg')"></div>
+              <div class="flip-overlay"></div>
+              <div class="flip-top">
+                <span class="num">03</span>
+                <span class="badge-pill">Ensaios &amp; moda</span>
+              </div>
+              <div class="flip-bottom">
+                <h3>Maquiagem artística e editorial</h3>
+                <span class="flip-cue">Ver especificações ↻</span>
+              </div>
+            </div>
+            <div class="flip-back">
+              <div class="flip-top">
+                <span class="num">03 · Editorial</span>
+                <span class="flip-cue">Voltar ↺</span>
+              </div>
+              <h3>Maquiagem artística e editorial</h3>
+              <p class="label sm">Ensaios &amp; moda</p>
+              <p>Criatividade que transforma. Looks autorais e impactantes para ensaios, editoriais de moda e projetos diferenciados.</p>
+              <a class="btn btn-o ripple-btn" href="https://wa.me/5521978958048?text=Ol%C3%A1%20Thayn%C3%A1!%20Quero%20um%20or%C3%A7amento%20para%20Maquiagem%20art%C3%ADstica%20e%20editorial." target="_blank" rel="noopener">Criar projeto ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESSO (Scroll Scrubbing Line + Sticky) -->
+  <section class="processo-sec snap-sec" id="processo">
+    <p class="label rv" data-scramble>O caminho até o palco</p>
+    <h2 data-split>Como funciona</h2>
+    <div class="scrub-rail" aria-hidden="true"><div class="scrub-fill" id="scrub-fill"></div></div>
+    <ol class="steps">
+      <li class="rv glass-card spot">
+        <b>1</b>
+        <h3>Conversa pelo WhatsApp</h3>
+        <p>Você conta a data, a categoria e o look. Eu envio disponibilidade e valores.</p>
+      </li>
+      <li class="rv glass-card spot">
+        <b>2</b>
+        <h3>Planejamento do visual</h3>
+        <p>Definimos cores e acabamento conforme o biquíni, o tom da pele e a iluminação do evento.</p>
+      </li>
+      <li class="rv glass-card spot">
+        <b>3</b>
+        <h3>Dia da produção</h3>
+        <p>Maquiagem no horário combinado, feita para durar o dia inteiro.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- AGENDA -->
+  <section class="snap-sec" id="agenda">
+    <p class="label rv" data-scramble>Temporada 2026</p>
+    <h2 data-split>Próximos campeonatos</h2>
+    <!-- Atualize datas (AAAA-MM-DD) e nomes aqui. Datas passadas somem sozinhas. -->
+    <ul class="agenda">
+      <li class="rv spot glass-row" data-date="2026-11-21">
+        <time>21/11</time>
+        <h3>Mr. Saquarema BRAFF 2026</h3>
+        <p class="st"><i></i>Agenda aberta · <span class="dias"></span></p>
+        <a class="btn btn-o ripple-btn" data-mag data-cursor="Reservar" target="_blank" rel="noopener" aria-label="Reservar para o Mr. Saquarema pelo WhatsApp" href="https://wa.me/5521978958048?text=Ol%C3%A1%20Thayn%C3%A1!%20Quero%20reservar%20maquiagem%20para%20o%20Mr.%20Saquarema%20BRAFF%202026%20(21%2F11)."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Reservar</a>
+      </li>
+      <li class="rv spot glass-row" data-date="2026-12-05">
+        <time>05/12</time>
+        <h3>Champion BRAFF 2026</h3>
+        <p class="st"><i></i>Agenda aberta · <span class="dias"></span></p>
+        <a class="btn btn-o ripple-btn" data-mag data-cursor="Reservar" target="_blank" rel="noopener" aria-label="Reservar para o Champion BRAFF pelo WhatsApp" href="https://wa.me/5521978958048?text=Ol%C3%A1%20Thayn%C3%A1!%20Quero%20reservar%20maquiagem%20para%20o%20Champion%20BRAFF%202026%20(05%2F12)."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Reservar</a>
+      </li>
     </ul>
-  </div>
-</section>
+    <p class="vazio" hidden>Novas datas em breve. Chame no WhatsApp para saber da próxima.</p>
+  </section>
 
-<section id="servicos">
-  <p class="label rv">O que eu faço</p>
-  <h2 data-split>Serviços exclusivos</h2>
-  <div class="acc">
-    <div class="acc-item spot open">
-      <button class="acc-h" aria-expanded="true"><span class="num">01</span><span class="ttl">Maquiagem para campeonatos</span><i></i></button>
-      <div class="acc-b"><div><p class="label sm">Bodybuilder makeup</p><p>Beleza inesquecível para o dia do palco. Produções que unem delicadeza, emoção e durabilidade. Atendo categorias como Bikini, Fitness Model, Beach Model, Wellness e Body-muscle, com correções como a neutralização da vermelhidão de estrias.</p></div></div>
+  <!-- PORTFÓLIO -->
+  <section class="snap-sec" id="portfolio">
+    <div class="portfolio-sticky-bar">
+      <div>
+        <p class="label rv" data-scramble>Trabalhos selecionados</p>
+        <h2 data-split>Portfólio</h2>
+      </div>
+      <div class="chips rv" role="group" aria-label="Filtrar fotos">
+        <button class="chip ripple-btn" data-f="" aria-pressed="true">Todos</button>
+        <button class="chip ripple-btn" data-f="palco" aria-pressed="false">Palco &amp; fisiculturismo</button>
+        <button class="chip ripple-btn" data-f="editorial" aria-pressed="false">Editorial</button>
+        <button class="chip ripple-btn" data-f="social" aria-pressed="false">Social &amp; eventos</button>
+      </div>
     </div>
-    <div class="acc-item spot">
-      <button class="acc-h" aria-expanded="false"><span class="num">02</span><span class="ttl">Maquiagem social e eventos</span><i></i></button>
-      <div class="acc-b"><div><p class="label sm">Festas &amp; formaturas</p><p>Realce sua beleza de forma sofisticada e personalizada, perfeita para festas, formaturas e ocasiões marcantes.</p></div></div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <a class="btn btn-o center ripple-btn" data-mag data-cursor="Instagram" href="https://www.instagram.com/thaynacobo" target="_blank" rel="noopener">Ver mais no Instagram ↗</a>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section class="snap-sec" id="feedback">
+    <p class="label rv" data-scramble>Depoimentos</p>
+    <h2 data-split>Feedback de quem já passou pela cadeira</h2>
+    <div class="quotes">
+      <blockquote class="rv spot tilt-card">
+        <span class="q" aria-hidden="true">“</span>
+        <p>Passando pra agradecer por todo o seu carinho e cuidado no atendimento. Era um dia de muito nervosismo, foi minha primeira competição e saí do seu atendimento relaxada. Seu trabalho é impecável e a maquiagem durou o dia inteiro!!! Não teve suor que tirasse. Parabéns pelo seu dom.</p>
+        <cite>@rapha.paula · primeira competição</cite>
+      </blockquote>
+      <blockquote class="rv spot tilt-card">
+        <span class="q" aria-hidden="true">“</span>
+        <p>Passando para agradecer por todo o carinho e profissionalismo no sábado! Minha maquiagem ficou simplesmente maravilhosa! Você arrasou em cada detalhe e fez parte de um momento muito especial da minha preparação para o campeonato. Me senti linda e confiante! Já quero repetir!</p>
+        <cite>Atleta · Mr. Cabo Frio BRAFF</cite>
+      </blockquote>
     </div>
-    <div class="acc-item spot">
-      <button class="acc-h" aria-expanded="false"><span class="num">03</span><span class="ttl">Maquiagem artística e editorial</span><i></i></button>
-      <div class="acc-b"><div><p class="label sm">Ensaios &amp; moda</p><p>Criatividade que transforma. Looks autorais e impactantes para ensaios, editoriais de moda e projetos diferenciados.</p></div></div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="contato snap-sec" id="contato">
+    <div class="contato-texture" aria-hidden="true"></div>
+    <p class="label rv" data-scramble>Contato</p>
+    <h2 data-split>Agende sua</h2>
+    <h2 class="shine rv"><em>transformação</em></h2>
+    <p class="rv sub">Datas de campeonato esgotam rápido. Reserve seu horário com uma mensagem.</p>
+    <div class="cta c rv">
+      <a class="btn ripple-btn" data-mag data-cursor="WhatsApp" target="_blank" rel="noopener" href="https://wa.me/5521978958048?text=Ol%C3%A1%20Thayn%C3%A1!%20Quero%20agendar%20uma%20maquiagem."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Chamar no WhatsApp</a>
+      <a class="btn btn-o ripple-btn" data-mag data-cursor="Abrir" target="_blank" rel="noopener" href="https://www.instagram.com/thaynacobo">Instagram ↗</a>
+      <a class="btn btn-o ripple-btn" data-mag data-cursor="Abrir" target="_blank" rel="noopener" href="https://www.threads.com/@thaynacobo">Threads ↗</a>
+      <a class="btn btn-o ripple-btn" data-mag data-cursor="Abrir" target="_blank" rel="noopener" href="https://linktr.ee/Tynamakeupartist">Linktree ↗</a>
     </div>
-  </div>
-</section>
-
-<section id="processo">
-  <p class="label rv">O caminho até o palco</p>
-  <h2 data-split>Como funciona</h2>
-  <ol class="steps">
-    <li class="rv"><b>1</b><h3>Conversa pelo WhatsApp</h3><p>Você conta a data, a categoria e o look. Eu envio disponibilidade e valores.</p></li>
-    <li class="rv"><b>2</b><h3>Planejamento do visual</h3><p>Definimos cores e acabamento conforme o biquíni, o tom da pele e a iluminação do evento.</p></li>
-    <li class="rv"><b>3</b><h3>Dia da produção</h3><p>Maquiagem no horário combinado, feita para durar o dia inteiro.</p></li>
-  </ol>
-</section>
-
-<section id="agenda">
-  <p class="label rv">Temporada 2026</p>
-  <h2 data-split>Próximos campeonatos</h2>
-  <!-- Atualize datas (AAAA-MM-DD) e nomes aqui. Datas passadas somem sozinhas. -->
-  <ul class="agenda">
-    <li class="rv spot" data-date="2026-11-21"><time>21/11</time><h3>Mr. Saquarema BRAFF 2026</h3><p class="st"><i></i>Agenda aberta · <span class="dias"></span></p><a class="btn btn-o" data-mag target="_blank" rel="noopener" aria-label="Reservar para o Mr. Saquarema pelo WhatsApp" href="https://wa.me/5521978958048?text=Ol%C3%A1%20Thayn%C3%A1!%20Quero%20reservar%20maquiagem%20para%20o%20Mr.%20Saquarema%20BRAFF%202026%20(21%2F11)."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Reservar</a></li>
-    <li class="rv spot" data-date="2026-12-05"><time>05/12</time><h3>Champion BRAFF 2026</h3><p class="st"><i></i>Agenda aberta · <span class="dias"></span></p><a class="btn btn-o" data-mag target="_blank" rel="noopener" aria-label="Reservar para o Champion BRAFF pelo WhatsApp" href="https://wa.me/5521978958048?text=Ol%C3%A1%20Thayn%C3%A1!%20Quero%20reservar%20maquiagem%20para%20o%20Champion%20BRAFF%202026%20(05%2F12)."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Reservar</a></li>
-  </ul>
-  <p class="vazio" hidden>Novas datas em breve. Chame no WhatsApp para saber da próxima.</p>
-</section>
-
-<section id="portfolio">
-  <p class="label rv">Trabalhos selecionados</p>
-  <h2 data-split>Portfólio</h2>
-  <div class="chips rv" role="group" aria-label="Filtrar fotos">
-    <button class="chip" data-f="" aria-pressed="true">Todos</button>
-    <button class="chip" data-f="palco" aria-pressed="false">Palco &amp; fisiculturismo</button>
-    <button class="chip" data-f="editorial" aria-pressed="false">Editorial</button>
-    <button class="chip" data-f="social" aria-pressed="false">Social &amp; eventos</button>
-  </div>
-  <div class="grid" id="grid" aria-live="polite"></div>
-  <!-- Fotos: envie para a pasta img (veja o LEIA-ME.txt) -->
-  <a class="btn btn-o center" data-mag href="https://www.instagram.com/thaynacobo" target="_blank" rel="noopener">Ver mais no Instagram ↗</a>
-</section>
-
-<section id="feedback">
-  <p class="label rv">Depoimentos</p>
-  <h2 data-split>Feedback de quem já passou pela cadeira</h2>
-  <div class="quotes">
-    <blockquote class="rv spot"><span class="q" aria-hidden="true">“</span><p>Passando pra agradecer por todo o seu carinho e cuidado no atendimento. Era um dia de muito nervosismo, foi minha primeira competição e saí do seu atendimento relaxada. Seu trabalho é impecável e a maquiagem durou o dia inteiro!!! Não teve suor que tirasse. Parabéns pelo seu dom.</p><cite>@rapha.paula · primeira competição</cite></blockquote>
-    <blockquote class="rv spot"><span class="q" aria-hidden="true">“</span><p>Passando para agradecer por todo o carinho e profissionalismo no sábado! Minha maquiagem ficou simplesmente maravilhosa! Você arrasou em cada detalhe e fez parte de um momento muito especial da minha preparação para o campeonato. Me senti linda e confiante! Já quero repetir!</p><cite>Atleta · Mr. Cabo Frio BRAFF</cite></blockquote>
-  </div>
-</section>
-
-<section class="contato" id="contato">
-  <p class="label rv">Contato</p>
-  <h2 data-split>Agende sua</h2><h2 class="shine rv"><em>transformação</em></h2>
-  <p class="rv sub">Datas de campeonato esgotam rápido. Reserve seu horário com uma mensagem.</p>
-  <div class="cta c rv">
-    <a class="btn" data-mag target="_blank" rel="noopener" href="https://wa.me/5521978958048?text=Ol%C3%A1%20Thayn%C3%A1!%20Quero%20agendar%20uma%20maquiagem."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Chamar no WhatsApp</a>
-    <a class="btn btn-o" data-mag target="_blank" rel="noopener" href="https://www.instagram.com/thaynacobo">Instagram ↗</a>
-    <a class="btn btn-o" data-mag target="_blank" rel="noopener" href="https://www.threads.com/@thaynacobo">Threads ↗</a>
-    <a class="btn btn-o" data-mag target="_blank" rel="noopener" href="https://linktr.ee/Tynamakeupartist">Linktree ↗</a>
-  </div>
-</section>
+  </section>
 </main>
 
-<footer><img src="img/brush.png" alt="" onerror="this.remove()"><span>Thayná Peck Cobo <small>Makeup</small></span><p>© <span id="ano"></span> Thayná Peck Cobo (Tyna Cobo) · Maquiadora Profissional · Rio de Janeiro</p></footer>
+<footer>
+  <img src="img/brush.png" alt="" onerror="this.remove()">
+  <span>Thayná Peck Cobo <small>Makeup</small></span>
+  <p>© <span id="ano"></span> Thayná Peck Cobo (Tyna Cobo) · Maquiadora Profissional · Rio de Janeiro</p>
+</footer>
 
 <div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
   <img alt="">
@@ -212,7 +399,13 @@ Especialista em maquiagem social e maquiagem para atletas, com técnicas que une
   <button class="lb-nav lb-prev" aria-label="Foto anterior">‹</button>
   <button class="lb-nav lb-next" aria-label="Próxima foto">›</button>
 </div>
-<a class="fab" href="https://wa.me/5521978958048?text=Ol%C3%A1%20Thayn%C3%A1!%20Quero%20agendar%20uma%20maquiagem." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>WhatsApp</a>
+
+<a class="fab ripple-btn" data-cursor="Falar" href="https://wa.me/5521978958048?text=Ol%C3%A1%20Thayn%C3%A1!%20Quero%20agendar%20uma%20maquiagem." target="_blank" rel="noopener">
+  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>WhatsApp
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

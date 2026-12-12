@@ -9,17 +9,17 @@
 
   var FEED_FOTOS = [
     { src: 'img/palco-6.jpg', cat: 'palco', tag: 'Palco · Fisiculturismo' },
-    { src: 'img/palco-10.jpg', cat: 'palco', tag: 'Palco · Campeonato' },
-    { src: 'img/1.jpg', cat: 'palco', tag: 'Backstage · Atleta' },
-    { src: 'img/2.jpg', cat: 'palco', tag: 'Palco · Bikini / Wellness' },
-    { src: 'img/social-1.jpg', cat: 'social', tag: 'Social · Eventos' },
-    { src: 'img/social-2.jpg', cat: 'social', tag: 'Social · Glow' },
-    { src: 'img/social-3.jpg', cat: 'social', tag: 'Social · Domicílio' },
+    { src: 'img/palco-10.jpg', cat: 'palco', tag: 'Backstage · Campeonato' },
+    { src: 'img/1.jpg', cat: 'palco', tag: 'Campeã Overall · Troféu' },
+    { src: 'img/2.jpg', cat: 'palco', tag: 'Palco · Pódio BRAFF' },
+    { src: 'img/social-1.jpg', cat: 'social', tag: 'Make Social · Eventos' },
+    { src: 'img/social-2.jpg', cat: 'social', tag: 'Make Glam · Glow' },
+    { src: 'img/social-3.jpg', cat: 'social', tag: 'Make Express · Domicílio' },
     { src: 'img/social-6.jpg', cat: 'social', tag: 'Social · Festas' },
-    { src: 'img/social-8.jpg', cat: 'social', tag: 'Social · Produção' },
-    { src: 'img/social-09.jpg', cat: 'social', tag: 'Social · Beleza' },
-    { src: 'img/3.jpg', cat: 'editorial', tag: 'Editorial · Artística' },
-    { src: 'img/4.jpg', cat: 'palco', tag: 'Palco · Alta Durabilidade' },
+    { src: 'img/social-8.jpg', cat: 'social', tag: 'Noivas & Debutantes' },
+    { src: 'img/social-09.jpg', cat: 'social', tag: 'Social · Pele Blindada' },
+    { src: 'img/3.jpg', cat: 'editorial', tag: 'Make Glam · Artística' },
+    { src: 'img/4.jpg', cat: 'palco', tag: 'Palco · Pintura Corporal' },
     { src: 'img/07.JPG', cat: 'editorial', tag: 'Editorial · Cênica' }
   ];
 
@@ -30,25 +30,25 @@
   function fecharPreloader() {
     if (!preloader) return;
     if (preFill) preFill.style.transform = 'scaleX(1)';
-    setTimeout(function () { preloader.classList.add('done'); }, 320);
+    setTimeout(function () { preloader.classList.add('done'); }, 300);
   }
   if (preFill && !reduce) {
     requestAnimationFrame(function () { preFill.style.transform = 'scaleX(0.78)'; });
   }
   window.addEventListener('load', fecharPreloader);
-  setTimeout(fecharPreloader, 1400);
+  setTimeout(fecharPreloader, 1300);
 
-  // ---------- 2. Tema Claro / Escuro com View Transition ----------
+  // ---------- 2. Tema Creme Editorial (Padrão) / Palco Escuro com View Transition ----------
   var raiz = document.documentElement, btnTema = $('.tema'), metaTema = $('meta[name=theme-color]');
   function pintar(t) {
     raiz.dataset.theme = t;
-    metaTema.content = t === 'light' ? '#fcf9f5' : '#0a0908';
-    btnTema.setAttribute('aria-label', t === 'light' ? 'Mudar para tema escuro' : 'Mudar para tema claro');
+    metaTema.content = t === 'dark' ? '#120e0c' : '#fbf6f0';
+    btnTema.setAttribute('aria-label', t === 'dark' ? 'Mudar para modo claro editorial' : 'Mudar para modo palco escuro');
   }
-  pintar(raiz.dataset.theme === 'light' ? 'light' : 'dark');
+  pintar(raiz.dataset.theme === 'dark' ? 'dark' : 'light');
   function trocar(t) { pintar(t); try { localStorage.setItem('tema', t); } catch (e) {} }
   btnTema.addEventListener('click', function () {
-    var novo = raiz.dataset.theme === 'light' ? 'dark' : 'light';
+    var novo = raiz.dataset.theme === 'dark' ? 'light' : 'dark';
     if (!document.startViewTransition || reduce) { trocar(novo); return; }
     var r = btnTema.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
     var raio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
@@ -70,9 +70,9 @@
     setTimeout(function typeStep() {
       if (idxTw <= fullTw.length) {
         twEl.textContent = fullTw.slice(0, idxTw++);
-        setTimeout(typeStep, 30);
+        setTimeout(typeStep, 28);
       }
-    }, 420);
+    }, 380);
   }
 
   // ---------- 4. Split Text Reveal & Text Scramble ----------
@@ -93,12 +93,12 @@
       frame++;
       var out = '';
       for (var i = 0; i < orig.length; i++) {
-        if (orig[i] === ' ' || orig[i] === '·' || orig[i] === '@') { out += orig[i]; continue; }
+        if (orig[i] === ' ' || orig[i] === '·' || orig[i] === '@' || orig[i] === '&') { out += orig[i]; continue; }
         out += (frame / total) * orig.length > i ? orig[i] : glyphs[Math.floor(Math.random() * glyphs.length)];
       }
       el.textContent = out;
       if (frame >= total) { el.textContent = orig; clearInterval(timer); }
-    }, 30);
+    }, 28);
   }
 
   // ---------- 5. IntersectionObserver + Stagger + Contadores ----------
@@ -117,7 +117,7 @@
 
   $$('[data-stagger-group]').forEach(function (group) {
     $$('[data-stagger-item]', group).forEach(function (item, idx) {
-      item.style.transitionDelay = (idx * 85) + 'ms';
+      item.style.transitionDelay = (idx * 80) + 'ms';
     });
   });
 
@@ -126,31 +126,37 @@
   function contar(el) {
     if (el.dataset.counted) return;
     el.dataset.counted = '1';
-    var fim = +el.dataset.count, pre = el.dataset.prefix || '', t0 = null;
-    if (reduce) { el.textContent = pre + fim.toLocaleString('pt-BR'); return; }
+    var fim = parseFloat(el.dataset.count);
+    var dec = parseInt(el.dataset.decimals || '0', 10);
+    var pre = el.dataset.prefix || '';
+    var suf = el.dataset.suffix || '';
+    var t0 = null;
+    function formatNum(val) {
+      return pre + val.toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf;
+    }
+    if (reduce) { el.textContent = formatNum(fim); return; }
     (function passo(t) {
       t0 = t0 || t;
-      var p = Math.min((t - t0) / 1600, 1);
-      el.textContent = pre + Math.round(fim * (1 - Math.pow(1 - p, 3))).toLocaleString('pt-BR');
+      var p = Math.min((t - t0) / 1550, 1);
+      var eased = fim * (1 - Math.pow(1 - p, 3));
+      el.textContent = formatNum(dec > 0 ? eased : Math.round(eased));
       if (p < 1) requestAnimationFrame(passo);
     })(performance.now());
   }
 
-  // ---------- 6. GSAP + ScrollTrigger (Entrada Coreografada, Parallax Geral, Scrubbing & Horizontal Scroll) ----------
+  // ---------- 6. GSAP + ScrollTrigger (Hero Coreografado, Parallax Geral, Scrubbing & Horizontal Scroll) ----------
   if (window.gsap && window.ScrollTrigger && !reduce) {
     gsap.registerPlugin(ScrollTrigger);
 
-    // Entrada coreografada do Hero
     gsap.from('.hero-stagger', {
       y: 26,
       opacity: 0,
       duration: 0.95,
       stagger: 0.12,
       ease: 'power3.out',
-      delay: 0.25
+      delay: 0.2
     });
 
-    // Parallax na imagem principal do Hero
     var archImg = $('[data-parallax]');
     if (archImg) {
       gsap.to(archImg, {
@@ -161,7 +167,6 @@
       });
     }
 
-    // Parallax suave nas seções internas
     $$('[data-parallax-box]').forEach(function (box) {
       gsap.fromTo(box,
         { y: 24 },
@@ -173,23 +178,21 @@
       );
     });
 
-    // Scrubbing na linha do Processo
     var scrubFill = $('#scrub-fill');
     if (scrubFill) {
       gsap.to(scrubFill, {
         scaleX: 1,
         ease: 'none',
-        scrollTrigger: { trigger: '.processo-sec', start: 'top 75%', end: 'bottom 65%', scrub: 0.5 }
+        scrollTrigger: { trigger: '.agenda-sec', start: 'top 78%', end: 'bottom 68%', scrub: 0.5 }
       });
     }
 
-    // Horizontal Scroll sutil na vitrine de Serviços (Desktop)
     var hTrack = $('#h-track');
     if (hTrack && window.innerWidth >= 1024) {
       gsap.fromTo(hTrack,
-        { x: 36 },
+        { x: 28 },
         {
-          x: -36,
+          x: -28,
           ease: 'none',
           scrollTrigger: { trigger: '.servicos-sec', start: 'top 82%', end: 'bottom 18%', scrub: 0.6 }
         }
@@ -243,16 +246,7 @@
     });
   });
 
-  // ---------- 11. Agenda com Contagem Regressiva ----------
-  $$('[data-date]').forEach(function (li) {
-    var p = li.dataset.date.split('-'), d = new Date(+p[0], p[1] - 1, +p[2]), h = new Date();
-    h.setHours(0, 0, 0, 0);
-    var n = Math.round((d - h) / 864e5);
-    if (n < 0) { li.hidden = true; return; }
-    $('.dias', li).textContent = n === 0 ? 'é hoje' : 'faltam ' + n + (n === 1 ? ' dia' : ' dias');
-  });
-
-  // ---------- 12. Spotlight, Tilt 3D, Botões Magnéticos, Cursor Morphing & Partículas Interativas ----------
+  // ---------- 11. Spotlight, Tilt 3D, Botões Magnéticos, Cursor Morphing & Partículas Douradas ----------
   $$('.spot').forEach(function (el) {
     el.addEventListener('pointermove', function (e) {
       var r = el.getBoundingClientRect();
@@ -315,7 +309,7 @@
 
     var disp = $('#liquid-disp'), turb = $('#liquid-turb'), liqVal = 0, liqTarget = 0;
     $$('.liquid-target').forEach(function (el) {
-      el.addEventListener('pointerenter', function () { liqTarget = 13; });
+      el.addEventListener('pointerenter', function () { liqTarget = 12; });
       el.addEventListener('pointerleave', function () { liqTarget = 0; });
     });
     if (disp && turb) {
@@ -333,7 +327,7 @@
       })();
     }
 
-    // Partículas Douradas Interativas
+    // Partículas Douradas / Rosé Interativas
     var canvas = $('#shimmer-canvas');
     if (canvas) {
       var ctx = canvas.getContext('2d');
@@ -346,20 +340,20 @@
       addEventListener('resize', resizeCanvas);
       addEventListener('pointermove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
 
-      for (var pIdx = 0; pIdx < 42; pIdx++) {
+      for (var pIdx = 0; pIdx < 38; pIdx++) {
         particles.push({
           x: Math.random() * W,
           y: Math.random() * H,
           r: Math.random() * 1.9 + 0.6,
-          vx: (Math.random() - 0.5) * 0.25,
-          vy: -Math.random() * 0.32 - 0.08,
-          a: Math.random() * 0.55 + 0.15
+          vx: (Math.random() - 0.5) * 0.24,
+          vy: -Math.random() * 0.3 - 0.08,
+          a: Math.random() * 0.45 + 0.15
         });
       }
       (function drawParticles() {
         ctx.clearRect(0, 0, W, H);
-        var isLight = raiz.dataset.theme === 'light';
-        var rgb = isLight ? '154,107,82' : '212,175,99';
+        var isDark = raiz.dataset.theme === 'dark';
+        var rgb = isDark ? '214,168,116' : '184,140,82';
         for (var i = 0; i < particles.length; i++) {
           var pt = particles[i];
           var dx = pt.x - mouse.x, dy = pt.y - mouse.y;
@@ -371,8 +365,8 @@
           pt.x += pt.vx;
           pt.y += pt.vy;
           if (pt.y < -10) { pt.y = H + 10; pt.x = Math.random() * W; }
-          if (pt.x < -10) pt.x = W + 10;
-          if (pt.x > W + 10) pt.x = -10;
+          if (pt.x < -10) { pt.x = W + 10; }
+          if (pt.x > W + 10) { pt.x = -10; }
           ctx.beginPath();
           ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
           ctx.fillStyle = 'rgba(' + rgb + ',' + pt.a + ')';
@@ -383,7 +377,7 @@
     }
   }
 
-  // ---------- 13. Carregamento de Imagens Reais com Fallback ----------
+  // ---------- 12. Carregamento de Imagens Reais com Fallback ----------
   $$('[data-imgs]').forEach(function (el) {
     var lista = el.dataset.imgs.split('|');
     (function tentar(i) {
@@ -395,7 +389,7 @@
     })(0);
   });
 
-  // ---------- 14. Grade Estilo Feed Instagram (@thaynacobomake) ----------
+  // ---------- 13. Grade Estilo Feed Instagram (@thaynacobomake) ----------
   var grade = $('#grid');
   function tiles() { return $$('.ig-tile', grade); }
   function visiveis() { return tiles().filter(function (f) { return !f.hidden; }); }
@@ -448,7 +442,7 @@
     });
   });
 
-  // ---------- 15. Carrossel Animado de Avaliações ----------
+  // ---------- 14. Carrossel Animado de Avaliações Reais ----------
   var carTrack = $('#carousel-track'), carDots = $('#carousel-dots');
   var slides = $$('.car-slide', carTrack);
   var carIdx = 0, carTimer = null;
@@ -495,7 +489,7 @@
     addEventListener('resize', function () { goSlide(carIdx); });
   }
 
-  // ---------- 16. Lightbox ----------
+  // ---------- 15. Lightbox ----------
   var lb = $('#lb'), grande = $('img', lb), lista = [], atual = 0, volta = null;
   function mostrar(i) { atual = (i + lista.length) % lista.length; grande.src = $('img', lista[atual]).src; }
   function abrir(f) { volta = document.activeElement; lista = visiveis(); mostrar(lista.indexOf(f)); lb.hidden = false; $('.lb-x', lb).focus(); }

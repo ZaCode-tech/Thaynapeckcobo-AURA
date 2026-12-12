@@ -5,14 +5,23 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
 
-  var PADRAO = [
-    'img/1.jpg', 'img/2.jpg', 'img/3.jpg', 'img/4.jpg',
-    'img/palco-6.jpg', 'img/07.JPG', 'img/palco-10.jpg',
-    'img/social-1.jpg', 'img/social-2.jpg', 'img/social-3.jpg',
-    'img/social-6.jpg', 'img/social-8.jpg', 'img/social-09.jpg'
+  var IG_PROFILE = 'https://www.instagram.com/thaynacobomake';
+
+  var FEED_FOTOS = [
+    { src: 'img/palco-6.jpg', cat: 'palco', tag: 'Palco · Fisiculturismo' },
+    { src: 'img/palco-10.jpg', cat: 'palco', tag: 'Palco · Campeonato' },
+    { src: 'img/1.jpg', cat: 'palco', tag: 'Backstage · Atleta' },
+    { src: 'img/2.jpg', cat: 'palco', tag: 'Palco · Bikini / Wellness' },
+    { src: 'img/social-1.jpg', cat: 'social', tag: 'Social · Eventos' },
+    { src: 'img/social-2.jpg', cat: 'social', tag: 'Social · Glow' },
+    { src: 'img/social-3.jpg', cat: 'social', tag: 'Social · Domicílio' },
+    { src: 'img/social-6.jpg', cat: 'social', tag: 'Social · Festas' },
+    { src: 'img/social-8.jpg', cat: 'social', tag: 'Social · Produção' },
+    { src: 'img/social-09.jpg', cat: 'social', tag: 'Social · Beleza' },
+    { src: 'img/3.jpg', cat: 'editorial', tag: 'Editorial · Artística' },
+    { src: 'img/4.jpg', cat: 'palco', tag: 'Palco · Alta Durabilidade' },
+    { src: 'img/07.JPG', cat: 'editorial', tag: 'Editorial · Cênica' }
   ];
-  var CATEGORIAS = { palco: [1, 2, 3, 4, 5, 7], editorial: [6], social: [] };
-  var RESERVADOS = /^(favicon|logo|brush|thayna|hero|her[oó]i|aura-)/i;
 
   $('#ano').textContent = new Date().getFullYear();
 
@@ -21,13 +30,13 @@
   function fecharPreloader() {
     if (!preloader) return;
     if (preFill) preFill.style.transform = 'scaleX(1)';
-    setTimeout(function () { preloader.classList.add('done'); }, 350);
+    setTimeout(function () { preloader.classList.add('done'); }, 320);
   }
   if (preFill && !reduce) {
-    requestAnimationFrame(function () { preFill.style.transform = 'scaleX(0.75)'; });
+    requestAnimationFrame(function () { preFill.style.transform = 'scaleX(0.78)'; });
   }
   window.addEventListener('load', fecharPreloader);
-  setTimeout(fecharPreloader, 1500);
+  setTimeout(fecharPreloader, 1400);
 
   // ---------- 2. Tema Claro / Escuro com View Transition ----------
   var raiz = document.documentElement, btnTema = $('.tema'), metaTema = $('meta[name=theme-color]');
@@ -52,7 +61,7 @@
     }).catch(function () {});
   });
 
-  // ---------- 3. Typewriter no Subtítulo do Hero ----------
+  // ---------- 3. Typewriter no Hero ----------
   var twEl = $('#typewriter-target');
   if (twEl && !reduce) {
     var fullTw = twEl.textContent.trim();
@@ -61,9 +70,9 @@
     setTimeout(function typeStep() {
       if (idxTw <= fullTw.length) {
         twEl.textContent = fullTw.slice(0, idxTw++);
-        setTimeout(typeStep, 34);
+        setTimeout(typeStep, 30);
       }
-    }, 450);
+    }, 420);
   }
 
   // ---------- 4. Split Text Reveal & Text Scramble ----------
@@ -84,28 +93,39 @@
       frame++;
       var out = '';
       for (var i = 0; i < orig.length; i++) {
-        if (orig[i] === ' ' || orig[i] === '·') { out += orig[i]; continue; }
+        if (orig[i] === ' ' || orig[i] === '·' || orig[i] === '@') { out += orig[i]; continue; }
         out += (frame / total) * orig.length > i ? orig[i] : glyphs[Math.floor(Math.random() * glyphs.length)];
       }
       el.textContent = out;
       if (frame >= total) { el.textContent = orig; clearInterval(timer); }
-    }, 32);
+    }, 30);
   }
 
-  // ---------- 5. IntersectionObserver & Contadores ----------
+  // ---------- 5. IntersectionObserver + Stagger + Contadores ----------
   var io = new IntersectionObserver(function (items) {
     items.forEach(function (it) {
       if (!it.isIntersecting) return;
       it.target.classList.add('in');
       if (it.target.hasAttribute('data-scramble')) scrambleText(it.target);
       $$('[data-count]', it.target).forEach(contar);
+      if (it.target.hasAttribute('data-count')) contar(it.target);
       io.unobserve(it.target);
     });
-  }, { threshold: 0.14 });
+  }, { threshold: 0.12 });
+
   function ver(el) { io.observe(el); }
-  $$('.rv,.rvi,[data-split],[data-scramble]').forEach(ver);
+
+  $$('[data-stagger-group]').forEach(function (group) {
+    $$('[data-stagger-item]', group).forEach(function (item, idx) {
+      item.style.transitionDelay = (idx * 85) + 'ms';
+    });
+  });
+
+  $$('.rv,.rvi,[data-split],[data-scramble],[data-count]').forEach(ver);
 
   function contar(el) {
+    if (el.dataset.counted) return;
+    el.dataset.counted = '1';
     var fim = +el.dataset.count, pre = el.dataset.prefix || '', t0 = null;
     if (reduce) { el.textContent = pre + fim.toLocaleString('pt-BR'); return; }
     (function passo(t) {
@@ -116,20 +136,44 @@
     })(performance.now());
   }
 
-  // ---------- 6. GSAP + ScrollTrigger Coreografias ----------
+  // ---------- 6. GSAP + ScrollTrigger (Entrada Coreografada, Parallax Geral, Scrubbing & Horizontal Scroll) ----------
   if (window.gsap && window.ScrollTrigger && !reduce) {
     gsap.registerPlugin(ScrollTrigger);
 
+    // Entrada coreografada do Hero
+    gsap.from('.hero-stagger', {
+      y: 26,
+      opacity: 0,
+      duration: 0.95,
+      stagger: 0.12,
+      ease: 'power3.out',
+      delay: 0.25
+    });
+
+    // Parallax na imagem principal do Hero
     var archImg = $('[data-parallax]');
     if (archImg) {
       gsap.to(archImg, {
-        yPercent: 10,
-        scale: 1.06,
+        yPercent: 12,
+        scale: 1.07,
         ease: 'none',
         scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
       });
     }
 
+    // Parallax suave nas seções internas
+    $$('[data-parallax-box]').forEach(function (box) {
+      gsap.fromTo(box,
+        { y: 24 },
+        {
+          y: -24,
+          ease: 'none',
+          scrollTrigger: { trigger: box, start: 'top bottom', end: 'bottom top', scrub: 0.5 }
+        }
+      );
+    });
+
+    // Scrubbing na linha do Processo
     var scrubFill = $('#scrub-fill');
     if (scrubFill) {
       gsap.to(scrubFill, {
@@ -139,14 +183,15 @@
       });
     }
 
+    // Horizontal Scroll sutil na vitrine de Serviços (Desktop)
     var hTrack = $('#h-track');
     if (hTrack && window.innerWidth >= 1024) {
       gsap.fromTo(hTrack,
-        { x: 40 },
+        { x: 36 },
         {
-          x: -40,
+          x: -36,
           ease: 'none',
-          scrollTrigger: { trigger: '.servicos-sec', start: 'top 80%', end: 'bottom 20%', scrub: 0.6 }
+          scrollTrigger: { trigger: '.servicos-sec', start: 'top 82%', end: 'bottom 18%', scrub: 0.6 }
         }
       );
     }
@@ -156,7 +201,7 @@
   var top = $('#top'), barra = $('#pg'), tick = false;
   function rolar() {
     var y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
-    top.classList.toggle('solid', y > 50);
+    top.classList.toggle('solid', y > 45);
     barra.style.transform = 'scaleX(' + (h > 0 ? y / h : 0) + ')';
     tick = false;
   }
@@ -199,18 +244,15 @@
   });
 
   // ---------- 11. Agenda com Contagem Regressiva ----------
-  var vivos = 0;
   $$('[data-date]').forEach(function (li) {
     var p = li.dataset.date.split('-'), d = new Date(+p[0], p[1] - 1, +p[2]), h = new Date();
     h.setHours(0, 0, 0, 0);
     var n = Math.round((d - h) / 864e5);
     if (n < 0) { li.hidden = true; return; }
-    vivos++;
     $('.dias', li).textContent = n === 0 ? 'é hoje' : 'faltam ' + n + (n === 1 ? ' dia' : ' dias');
   });
-  if (!vivos) $('.vazio').hidden = false;
 
-  // ---------- 12. Spotlight, Tilt 3D, Botões Magnéticos, Cursor Morphing & Distorção Líquida ----------
+  // ---------- 12. Spotlight, Tilt 3D, Botões Magnéticos, Cursor Morphing & Partículas Interativas ----------
   $$('.spot').forEach(function (el) {
     el.addEventListener('pointermove', function (e) {
       var r = el.getBoundingClientRect();
@@ -234,7 +276,7 @@
         var r = card.getBoundingClientRect();
         var nx = (e.clientX - r.left) / r.width - 0.5;
         var ny = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = 'perspective(900px) rotateY(' + (nx * 8) + 'deg) rotateX(' + (-ny * 8) + 'deg)';
+        card.style.transform = 'perspective(900px) rotateY(' + (nx * 7) + 'deg) rotateX(' + (-ny * 7) + 'deg)';
       });
       card.addEventListener('pointerleave', function () { card.style.transform = ''; });
     });
@@ -242,7 +284,7 @@
     $$('[data-mag]').forEach(function (el) {
       el.addEventListener('pointermove', function (e) {
         var r = el.getBoundingClientRect();
-        el.style.transform = 'translate(' + (e.clientX - r.left - r.width / 2) * 0.24 + 'px,' + (e.clientY - r.top - r.height / 2) * 0.34 + 'px)';
+        el.style.transform = 'translate(' + (e.clientX - r.left - r.width / 2) * 0.22 + 'px,' + (e.clientY - r.top - r.height / 2) * 0.32 + 'px)';
       });
       el.addEventListener('pointerleave', function () { el.style.transform = ''; });
     });
@@ -253,10 +295,10 @@
       x = e.clientX; y = e.clientY;
       c.classList.add('on'); cDot.classList.add('on');
       cDot.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-      var interactive = e.target.closest('[data-cursor],a,button,figure');
+      var interactive = e.target.closest('[data-cursor],a,button,.ig-tile');
       c.classList.toggle('big', !!interactive);
       var word = interactive && interactive.getAttribute('data-cursor');
-      if (!word && interactive && interactive.tagName === 'FIGURE') word = 'Ampliar';
+      if (!word && interactive && interactive.classList.contains('ig-tile')) word = 'Ver Post';
       if (word) {
         cLabel.textContent = word;
         c.classList.add('has-label');
@@ -273,7 +315,7 @@
 
     var disp = $('#liquid-disp'), turb = $('#liquid-turb'), liqVal = 0, liqTarget = 0;
     $$('.liquid-target').forEach(function (el) {
-      el.addEventListener('pointerenter', function () { liqTarget = 14; });
+      el.addEventListener('pointerenter', function () { liqTarget = 13; });
       el.addEventListener('pointerleave', function () { liqTarget = 0; });
     });
     if (disp && turb) {
@@ -291,6 +333,7 @@
       })();
     }
 
+    // Partículas Douradas Interativas
     var canvas = $('#shimmer-canvas');
     if (canvas) {
       var ctx = canvas.getContext('2d');
@@ -303,14 +346,14 @@
       addEventListener('resize', resizeCanvas);
       addEventListener('pointermove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
 
-      for (var pIdx = 0; pIdx < 36; pIdx++) {
+      for (var pIdx = 0; pIdx < 42; pIdx++) {
         particles.push({
           x: Math.random() * W,
           y: Math.random() * H,
-          r: Math.random() * 1.8 + 0.6,
+          r: Math.random() * 1.9 + 0.6,
           vx: (Math.random() - 0.5) * 0.25,
-          vy: -Math.random() * 0.3 - 0.08,
-          a: Math.random() * 0.5 + 0.15
+          vy: -Math.random() * 0.32 - 0.08,
+          a: Math.random() * 0.55 + 0.15
         });
       }
       (function drawParticles() {
@@ -321,9 +364,9 @@
           var pt = particles[i];
           var dx = pt.x - mouse.x, dy = pt.y - mouse.y;
           var dist = Math.hypot(dx, dy);
-          if (dist < 110 && dist > 0) {
-            pt.x += (dx / dist) * 1.4;
-            pt.y += (dy / dist) * 1.4;
+          if (dist < 115 && dist > 0) {
+            pt.x += (dx / dist) * 1.5;
+            pt.y += (dy / dist) * 1.5;
           }
           pt.x += pt.vx;
           pt.y += pt.vy;
@@ -340,7 +383,7 @@
     }
   }
 
-  // ---------- 14. Carregamento de Imagens Reais com Fallback ----------
+  // ---------- 13. Carregamento de Imagens Reais com Fallback ----------
   $$('[data-imgs]').forEach(function (el) {
     var lista = el.dataset.imgs.split('|');
     (function tentar(i) {
@@ -352,87 +395,105 @@
     })(0);
   });
 
-  // ---------- 15. Portfólio Automático ----------
+  // ---------- 14. Grade Estilo Feed Instagram (@thaynacobomake) ----------
   var grade = $('#grid');
-  function natural(a, b) { return a.localeCompare(b, 'pt', { numeric: true }); }
-  function ehImagem(n) { return /\.(jpe?g|png|webp|avif)$/i.test(n); }
+  function tiles() { return $$('.ig-tile', grade); }
+  function visiveis() { return tiles().filter(function (f) { return !f.hidden; }); }
 
-  function listar() {
-    var h = location.hostname, seg = location.pathname.split('/')[1] || '';
-    if (!/\.github\.io$/.test(h)) return Promise.reject();
-    var user = h.split('.')[0], repo = seg && seg.indexOf('.') < 0 ? seg : h;
-    try { var c = sessionStorage.getItem('fotos3'); if (c) return Promise.resolve(JSON.parse(c)); } catch (e) {}
-    function pasta(p) {
-      return fetch('https://api.github.com/repos/' + user + '/' + repo + '/contents/' + p)
-        .then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
-    }
-    return Promise.all([pasta(''), pasta('img')]).then(function (r) {
-      var ach = r[0].concat(r[1]).filter(function (i) {
-        return i.type === 'file' && ehImagem(i.name) && !RESERVADOS.test(i.name);
-      });
-      ach.sort(function (a, b) { return natural(a.name, b.name); });
-      var cam = ach.map(function (i) { return i.path; });
-      if (!cam.length) throw 0;
-      try { sessionStorage.setItem('fotos3', JSON.stringify(cam)); } catch (e) {}
-      return cam;
-    });
-  }
-
-  function categoria(p) {
-    var nome = decodeURIComponent(p.split('/').pop()), m = nome.match(/^(palco|editorial|social)/i);
-    if (m) return m[1].toLowerCase();
-    var n = parseInt(nome, 10);
-    for (var k in CATEGORIAS) if (CATEGORIAS[k].indexOf(n) > -1) return k;
-    return '';
-  }
-
-  var aviso = document.createElement('p');
-  aviso.className = 'vazio';
-  aviso.textContent = 'As fotos ainda estão carregando ou não foram encontradas. Confira se estão na pasta img do repositório e atualize a página.';
-  setTimeout(function () {
-    if (!figuras().some(function (f) { return f.classList.contains('ok'); })) grade.insertAdjacentElement('afterend', aviso);
-  }, 8000);
-
-  function figuras() { return $$('figure', grade); }
-  function visiveis() { return figuras().filter(function (f) { return !f.hidden; }); }
-
-  function montar(caminhos) {
+  function montarFeed() {
     grade.textContent = '';
-    caminhos.forEach(function (p, i) {
-      var f = document.createElement('figure'), im = new Image();
-      f.className = 'rvi';
-      f.dataset.cat = categoria(p);
-      f.dataset.cursor = 'Ampliar';
-      f.tabIndex = 0;
-      f.setAttribute('role', 'button');
-      f.setAttribute('aria-label', 'Ampliar foto ' + (i + 1));
-      f.style.viewTransitionName = 'f' + i;
-      im.src = encodeURI(p);
+    FEED_FOTOS.forEach(function (item, i) {
+      var tile = document.createElement('article');
+      tile.className = 'ig-tile rvi';
+      tile.dataset.cat = item.cat;
+      tile.dataset.cursor = 'Ampliar';
+      tile.style.viewTransitionName = 'ig' + i;
+
+      var im = new Image();
+      im.src = encodeURI(item.src);
       im.loading = 'lazy';
       im.decoding = 'async';
-      im.alt = 'Maquiagem por Thayná Cobo, foto ' + (i + 1);
-      im.onload = function () { f.classList.add('ok'); aviso.remove(); };
-      im.onerror = function () { f.remove(); };
-      f.appendChild(im);
-      f.addEventListener('click', function () { abrir(f); });
-      f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(f); } });
-      grade.appendChild(f);
-      ver(f);
-    });
-    $$('.chip[data-f]').forEach(function (b) {
-      if (b.dataset.f && !figuras().some(function (f) { return f.dataset.cat === b.dataset.f; })) b.hidden = true;
+      im.alt = item.tag + ' — @thaynacobomake';
+      im.onerror = function () { tile.remove(); };
+
+      var overlay = document.createElement('div');
+      overlay.className = 'ig-tile-overlay';
+      overlay.innerHTML =
+        '<div class="ig-tile-top"><span class="ig-cat-pill">' + item.tag + '</span></div>' +
+        '<div class="ig-tile-actions">' +
+          '<button type="button" class="ig-mini-btn" data-zoom>Ampliar</button>' +
+          '<a class="ig-mini-btn ghost" href="' + IG_PROFILE + '" target="_blank" rel="noopener">Ver no IG ↗</a>' +
+        '</div>';
+
+      tile.appendChild(im);
+      tile.appendChild(overlay);
+
+      tile.addEventListener('click', function (e) {
+        if (e.target.closest('a')) return;
+        abrir(tile);
+      });
+
+      grade.appendChild(tile);
+      ver(tile);
     });
   }
-  listar().catch(function () { return PADRAO; }).then(montar);
+  montarFeed();
 
   $$('.chip').forEach(function (b) {
     b.addEventListener('click', function () {
       var cat = b.dataset.f;
       $$('.chip').forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
-      var aplicar = function () { figuras().forEach(function (f) { f.hidden = !!cat && f.dataset.cat !== cat; }); };
+      var aplicar = function () { tiles().forEach(function (f) { f.hidden = !!cat && f.dataset.cat !== cat; }); };
       if (document.startViewTransition && !reduce) document.startViewTransition(aplicar); else aplicar();
     });
   });
+
+  // ---------- 15. Carrossel Animado de Avaliações ----------
+  var carTrack = $('#carousel-track'), carDots = $('#carousel-dots');
+  var slides = $$('.car-slide', carTrack);
+  var carIdx = 0, carTimer = null;
+
+  function perView() { return window.innerWidth >= 900 ? 2 : 1; }
+  function maxIdx() { return Math.max(0, slides.length - perView()); }
+
+  function renderDots() {
+    if (!carDots) return;
+    carDots.textContent = '';
+    var totalPages = maxIdx() + 1;
+    for (var i = 0; i < totalPages; i++) {
+      (function (page) {
+        var dot = document.createElement('button');
+        dot.className = 'car-dot' + (page === carIdx ? ' active' : '');
+        dot.setAttribute('aria-label', 'Ir para avaliação ' + (page + 1));
+        dot.addEventListener('click', function () { goSlide(page); resetCarAuto(); });
+        carDots.appendChild(dot);
+      })(i);
+    }
+  }
+
+  function goSlide(i) {
+    if (!carTrack || !slides.length) return;
+    var m = maxIdx();
+    carIdx = i > m ? 0 : (i < 0 ? m : i);
+    var slideW = slides[0].getBoundingClientRect().width;
+    var gap = parseFloat(getComputedStyle(carTrack).gap) || 0;
+    carTrack.style.transform = 'translateX(' + (-(carIdx * (slideW + gap))) + 'px)';
+    renderDots();
+  }
+
+  function resetCarAuto() {
+    if (reduce) return;
+    clearInterval(carTimer);
+    carTimer = setInterval(function () { goSlide(carIdx + 1); }, 5500);
+  }
+
+  if (carTrack && slides.length) {
+    renderDots();
+    resetCarAuto();
+    $('#car-prev').addEventListener('click', function () { goSlide(carIdx - 1); resetCarAuto(); });
+    $('#car-next').addEventListener('click', function () { goSlide(carIdx + 1); resetCarAuto(); });
+    addEventListener('resize', function () { goSlide(carIdx); });
+  }
 
   // ---------- 16. Lightbox ----------
   var lb = $('#lb'), grande = $('img', lb), lista = [], atual = 0, volta = null;

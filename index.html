@@ -16,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script>(function(){try{var t=localStorage.getItem('thayna-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();</script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="is-loading">
@@ -56,6 +57,7 @@
   </div>
 
   <div class="grain" aria-hidden="true"></div>
+  <div class="read-progress" aria-hidden="true"><i id="read-bar"></i></div>
 
   <!-- Navegação -->
   <header class="nav" id="nav">
@@ -73,7 +75,10 @@
       <a href="#servicos" data-transition data-testid="nav-link-servicos">Serviços</a>
       <a href="#palco" data-transition data-testid="nav-link-palco">Campeonatos</a>
       <a href="#depoimentos" data-transition data-testid="nav-link-depoimentos">Depoimentos</a>
+      <a href="#agendar" data-transition data-testid="nav-link-agendar">Agendar</a>
+      <a href="#faq" data-transition data-testid="nav-link-faq">Dúvidas</a>
     </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Alternar modo noturno" aria-pressed="false" data-testid="theme-toggle"><span class="theme-toggle__icon theme-toggle__sun" aria-hidden="true">☀</span><span class="theme-toggle__icon theme-toggle__moon" aria-hidden="true">☾</span><span class="theme-toggle__thumb" aria-hidden="true"></span></button>
     <a class="btn btn--pill btn--dark magnetic ripple nav__cta" href="https://wa.me/5521979661048?text=Ol%C3%A1%20Thayn%C3%A1!%20Gostaria%20de%20uma%20cota%C3%A7%C3%A3o%20de%20maquiagem." target="_blank" rel="noopener" data-testid="nav-whatsapp-button"><span>Cotação</span></a>
     <button class="nav__toggle" id="nav-toggle" aria-label="Abrir menu" aria-expanded="false" data-testid="nav-menu-toggle"><span></span><span></span></button>
   </header>
@@ -84,6 +89,8 @@
     <a href="#servicos" data-transition data-testid="mobile-link-servicos">Serviços</a>
     <a href="#palco" data-transition data-testid="mobile-link-palco">Campeonatos</a>
     <a href="#depoimentos" data-transition data-testid="mobile-link-depoimentos">Depoimentos</a>
+    <a href="#agendar" data-transition data-testid="mobile-link-agendar">Agendar</a>
+    <a href="#faq" data-transition data-testid="mobile-link-faq">Dúvidas</a>
     <a href="#contato" data-transition data-testid="mobile-link-contato">Contato</a>
   </div>
 
@@ -111,9 +118,20 @@
 
         <div class="hero__visual" data-hero-fade>
           <div class="tilt" data-tilt>
-            <figure class="arch" data-cursor="ver" data-full="img/trabalho-08.jpg">
-              <img class="kenburns" src="img/trabalho-08.jpg" alt="Maquiagem glam com brilho e glitter nos olhos, feita por Thayná Cobo" fetchpriority="high" />
-              <figcaption class="arch__cap">Glam · Campeonato</figcaption>
+            <figure class="arch arch--slides" id="hero-arch" data-cursor="ver" data-full="img/trabalho-01.jpg">
+              <img class="hero-slide is-active" src="img/trabalho-01.jpg" alt="Thayná preparando a pele de uma atleta antes da competição, feita por Thayná Cobo" data-cap="Bastidor · Wellness" data-full="img/trabalho-01.jpg" fetchpriority="high" />
+              <img class="hero-slide" src="img/trabalho-05.jpg" alt="Maquiagem pronta com pele luminosa, feita por Thayná Cobo" data-cap="Close · Fitness model" data-full="img/trabalho-05.jpg" loading="lazy" />
+              <img class="hero-slide" src="img/trabalho-08.jpg" alt="Maquiagem glam com brilho e glitter nos olhos, feita por Thayná Cobo" data-cap="Glam · Campeonato" data-full="img/trabalho-08.jpg" loading="lazy" />
+              <img class="hero-slide" src="img/trabalho-04.jpg" alt="Atleta campeã com troféu e medalha, feita por Thayná Cobo" data-cap="Pódio · Beach model" data-full="img/trabalho-04.jpg" loading="lazy" />
+              <img class="hero-slide" src="img/trabalho-06.jpg" alt="Thayná ao lado de atleta premiada, feita por Thayná Cobo" data-cap="Pódio · Wellness" data-full="img/trabalho-06.jpg" loading="lazy" />
+              <figcaption class="arch__cap" id="hero-cap">Bastidor · Wellness</figcaption>
+              <div class="hero-dots" role="tablist" aria-label="Fotos em destaque">
+              <button type="button" class="hero-dot is-active" data-slide="0" aria-label="Foto 1: Bastidor · Wellness"></button>
+              <button type="button" class="hero-dot" data-slide="1" aria-label="Foto 2: Close · Fitness model"></button>
+              <button type="button" class="hero-dot" data-slide="2" aria-label="Foto 3: Glam · Campeonato"></button>
+              <button type="button" class="hero-dot" data-slide="3" aria-label="Foto 4: Pódio · Beach model"></button>
+              <button type="button" class="hero-dot" data-slide="4" aria-label="Foto 5: Pódio · Wellness"></button>
+              </div>
             </figure>
             <figure class="hero__mini">
               <img src="img/trabalho-09.jpg" alt="Atleta da categoria Bikini no palco com maquiagem de Thayná Cobo" />
@@ -137,6 +155,17 @@
       <div class="marquee__track">
         <span>A domicílio</span><b>✦</b><span><em>São Gonçalo</em></span><b>✦</b><span>Itaboraí</span><b>✦</b><span><em>Niterói</em></span><b>✦</b><span>Maricá</span><b>✦</b><span><em>Palco &amp; social</em></span><b>✦</b>
         <span>A domicílio</span><b>✦</b><span><em>São Gonçalo</em></span><b>✦</b><span>Itaboraí</span><b>✦</b><span><em>Niterói</em></span><b>✦</b><span>Maricá</span><b>✦</b><span><em>Palco &amp; social</em></span><b>✦</b>
+      </div>
+    </section>
+
+
+    <!-- NÚMEROS -->
+    <section class="stats" aria-label="Números da Thayná" data-testid="stats-section">
+      <div class="stats__grid">
+        <div class="stat" data-reveal><b><span data-count="5499" data-format="milhar">0</span></b><span>seguidores no Instagram</span></div>
+        <div class="stat" data-reveal><b><span data-count="32.9" data-format="decimal" data-suffix=" mil">0</span></b><span>views no reel mais visto</span></div>
+        <div class="stat" data-reveal><b><span data-count="4">0</span></b><span>cidades atendidas a domicílio</span></div>
+        <div class="stat" data-reveal><b><span data-count="13">0</span></b><span>produções na arara</span></div>
       </div>
     </section>
 
@@ -310,6 +339,56 @@
       </div>
     </section>
 
+
+    <!-- AGENDAMENTO RÁPIDO -->
+    <section class="agendar" id="agendar" data-testid="booking-section">
+      <div class="aurora aurora--soft" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="section-head">
+        <p class="eyebrow">Agendamento rápido</p>
+        <h2 class="display split" data-split>Monte seu pedido em <em>30 segundos</em></h2>
+        <p class="agendar__hint">Preencha e envie: a mensagem chega pronta no WhatsApp da Thayná para cotação.</p>
+      </div>
+      <form class="booking glass" id="booking-form" data-testid="booking-form">
+        <label>Seu nome
+          <input type="text" id="bk-name" name="nome" placeholder="Como posso te chamar?" autocomplete="name" required />
+        </label>
+        <label>Serviço
+          <select id="bk-service" name="servico" required>
+            <option value="Make Express (30–40 min)">Make Express · 30–40 min</option>
+            <option value="Make Social (50 min–1h20)" selected>Make Social · 50 min–1h20</option>
+            <option value="Make Glam (1h20–1h40)">Make Glam · 1h20–1h40</option>
+            <option value="Campeonatos (make de palco + pintura corporal)">Campeonatos · palco + pintura corporal</option>
+          </select>
+        </label>
+        <label>Data do evento
+          <input type="date" id="bk-date" name="data" required />
+        </label>
+        <label>Cidade
+          <select id="bk-city" name="cidade" required>
+            <option>São Gonçalo</option><option>Itaboraí</option><option>Niterói</option><option>Maricá</option>
+          </select>
+        </label>
+        <button class="btn btn--pill btn--dark magnetic ripple booking__submit" type="submit" data-testid="booking-submit"><span>Enviar pelo WhatsApp</span></button>
+        <p class="booking__note">Sem compromisso: é só o pedido de cotação.</p>
+      </form>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq" data-testid="faq-section">
+      <div class="section-head">
+        <p class="eyebrow">Perguntas frequentes</p>
+        <h2 class="display split" data-split>Antes de <em>agendar</em></h2>
+      </div>
+      <div class="faq__list">
+        <div class="faq__item" data-reveal><button class="faq__q" type="button" aria-expanded="false">Você atende a domicílio?<i aria-hidden="true"></i></button><div class="faq__a"><p>Sim. O atendimento é a domicílio em São Gonçalo, Itaboraí, Niterói e Maricá — em casa, no hotel ou no bastidor do campeonato.</p></div></div>
+        <div class="faq__item" data-reveal><button class="faq__q" type="button" aria-expanded="false">Você leva todo o material?<i aria-hidden="true"></i></button><div class="faq__a"><p>Sim, levo todo o material de maquiagem. Você só precisa estar pronta no horário combinado.</p></div></div>
+        <div class="faq__item" data-reveal><button class="faq__q" type="button" aria-expanded="false">Quanto tempo dura a make de palco?<i aria-hidden="true"></i></button><div class="faq__a"><p>A make de campeonato é construída para aguentar luz, calor e emoção até o final da competição — clientes relatam a maquiagem intacta o dia inteiro, mesmo com suor, e até chegar em casa.</p></div></div>
+        <div class="faq__item" data-reveal><button class="faq__q" type="button" aria-expanded="false">Como faço para cotar?<i aria-hidden="true"></i></button><div class="faq__a"><p>Chame no WhatsApp (21) 97966-1048 ou use o formulário de agendamento rápido acima. A cotação considera serviço, cidade, data e horário.</p></div></div>
+        <div class="faq__item" data-reveal><button class="faq__q" type="button" aria-expanded="false">Você agenda para campeonatos?<i aria-hidden="true"></i></button><div class="faq__a"><p>Sim, é a especialidade: maquiagem de palco com pintura e bronzeamento corporal para categorias como Bikini, Wellness, Beach model e Fitness model. Chame no WhatsApp para reservar sua data.</p></div></div>
+        <div class="faq__item" data-reveal><button class="faq__q" type="button" aria-expanded="false">Quanto tempo leva cada serviço?<i aria-hidden="true"></i></button><div class="faq__a"><p>Make Express de 30 a 40 minutos, Make Social de 50 minutos a 1h20 e Make Glam de 1h20 a 1h40.</p></div></div>
+      </div>
+    </section>
+
     <!-- CTA -->
     <section class="cta" id="contato" data-testid="contact-section">
       <p class="eyebrow eyebrow--light">Agenda aberta · a domicílio</p>
@@ -336,6 +415,11 @@
     </p>
     <p class="footer__copy">© <span id="year"></span> Thayná Cobo Makeup</p>
   </footer>
+
+  <a class="wa-float" href="https://wa.me/5521979661048?text=Ol%C3%A1%20Thayn%C3%A1!%20Gostaria%20de%20uma%20cota%C3%A7%C3%A3o%20de%20maquiagem." target="_blank" rel="noopener" aria-label="Pedir cotação no WhatsApp" data-testid="whatsapp-float">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.3.7 4.6 1.9 6.5L4 29l7.9-1.8c1.2.6 2.6.9 4.1.9 6.6 0 12-5.3 12-11.9C28 8.3 22.6 3 16 3zm0 21.6c-1.4 0-2.8-.4-4-1.1l-.3-.2-3 .7.8-2.9-.2-.3c-.8-1.3-1.2-2.7-1.2-4.2 0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8.1 8zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-2.2-1.1-3.7-2-5.1-4.4-.4-.6.4-.6 1-2 0-.2 0-.4-.1-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.1-.2 4.1 1.2 2.7 3 4.6 5.6 6 .7.4 1.3.6 1.8.7.7.2 1.4.2 1.9-.1.6-.3 1.4-.8 1.6-1.4.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3z"/></svg>
+    <span>Cotação</span>
+  </a>
 
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada" data-testid="lightbox">

@@ -13,12 +13,26 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="topo">
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader-inner">
+    <span class="preloader-t">T</span>
+    <span class="preloader-nome">Thayná Cobo <em>makeup</em></span>
+    <span class="preloader-barra"><i></i></span>
+  </div>
+</div>
+
+<div class="progresso" id="progresso" aria-hidden="true"></div>
+<div class="grao" aria-hidden="true"></div>
+<div class="cursor-ponto" id="cursor-ponto" aria-hidden="true"></div>
+<div class="cursor-anel" id="cursor-anel" aria-hidden="true"><span>Ver</span></div>
+<div class="cortina" id="cortina" aria-hidden="true"><span>T</span></div>
+
+<header class="topo" id="topo">
   <a class="marca" href="#inicio">Thayná Cobo <span>makeup</span></a>
   <nav>
     <a href="#trabalhos">Trabalhos</a>
@@ -26,83 +40,149 @@
     <a href="#sobre">Sobre</a>
     <a href="#depoimentos">Depoimentos</a>
   </nav>
-  <a class="btn btn-pequeno" href="https://wa.me/5521979661048?text=Oi%2C%20Thayn%C3%A1!%20Quero%20uma%20cota%C3%A7%C3%A3o%20de%20maquiagem." target="_blank" rel="noopener">Pedir cotação</a>
+  <a class="btn btn-pequeno magnetico" href="https://wa.me/5521979661048?text=Oi%2C%20Thayn%C3%A1!%20Quero%20uma%20cota%C3%A7%C3%A3o%20de%20maquiagem." target="_blank" rel="noopener">Pedir cotação</a>
 </header>
 
 <main id="inicio">
 
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-texto reveal">
-      <p class="chapeu">Maquiadora profissional · atendimento a domicílio</p>
-      <h1>Make que aguenta luz, calor e emoção até o final.</h1>
-      <p class="hero-sub">Sou a Thayná. Maquio atletas de fisiculturismo no backstage e clientes para festas, formaturas, debutantes e noivas — na sua casa, levando todo o meu material.</p>
-      <div class="hero-acoes">
-        <a class="btn" href="https://wa.me/5521979661048?text=Oi%2C%20Thayn%C3%A1!%20Quero%20uma%20cota%C3%A7%C3%A3o%20de%20maquiagem." target="_blank" rel="noopener">Chamar no WhatsApp</a>
-        <a class="link-seta" href="#trabalhos">Ver os trabalhos ↓</a>
+    <div class="aurora" aria-hidden="true"><i class="aurora-1"></i><i class="aurora-2"></i><i class="aurora-3"></i></div>
+    <canvas class="particulas" data-particulas aria-hidden="true"></canvas>
+    <div class="hero-texto">
+      <p class="chapeu hero-entrada">Maquiadora profissional · atendimento a domicílio</p>
+      <h1 class="split">Make que aguenta luz, calor e emoção até o final.</h1>
+      <p class="typewriter-linha hero-entrada">Maquiagem para <span class="typewriter" id="typewriter">palco</span><span class="typewriter-cursor" aria-hidden="true"></span></p>
+      <p class="hero-sub hero-entrada">Sou a Thayná. Maquio atletas de fisiculturismo no backstage e clientes para festas, formaturas, debutantes e noivas — na sua casa, levando todo o meu material.</p>
+      <div class="hero-acoes hero-entrada">
+        <a class="btn magnetico" href="https://wa.me/5521979661048?text=Oi%2C%20Thayn%C3%A1!%20Quero%20uma%20cota%C3%A7%C3%A3o%20de%20maquiagem." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        <a class="link-seta" href="#trabalhos">Ver os trabalhos <span class="seta-baixo">↓</span></a>
       </div>
-      <p class="hero-cidades">São Gonçalo · Itaboraí · Niterói · Maricá</p>
+      <p class="hero-cidades hero-entrada">São Gonçalo · Itaboraí · Niterói · Maricá</p>
     </div>
-    <figure class="hero-foto reveal">
-      <img src="img/trabalho-01.jpg" alt="Thayná maquiando uma atleta Wellness no backstage do Mr. Cabo Frio" width="1200" height="1500" fetchpriority="high">
+    <figure class="hero-foto hero-entrada">
+      <div class="hero-foto-moldura parallax-moldura">
+        <img class="kenburns" src="img/trabalho-01.jpg" alt="Thayná maquiando uma atleta Wellness no backstage do Mr. Cabo Frio" width="1200" height="1500" fetchpriority="high">
+      </div>
+      <div class="hero-badge vidro" aria-hidden="true">
+        <strong>Backstage &amp; social</strong>
+        <span>agenda aberta</span>
+      </div>
       <figcaption>Backstage do Mr. Cabo Frio — preparando atleta da categoria Wellness</figcaption>
     </figure>
   </section>
 
-  <!-- TRABALHOS -->
-  <section class="secao" id="trabalhos">
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-trilho">
+      <span>São Gonçalo ✦ Itaboraí ✦ Niterói ✦ Maricá ✦ Agenda aberta ✦ Atendimento a domicílio ✦&nbsp;</span>
+      <span>São Gonçalo ✦ Itaboraí ✦ Niterói ✦ Maricá ✦ Agenda aberta ✦ Atendimento a domicílio ✦&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- TRABALHOS / HORIZONTAL -->
+  <section class="secao secao-trabalhos" id="trabalhos">
     <div class="secao-cabeca reveal">
-      <h2>Trabalhos recentes</h2>
-      <p>Fotos reais dos bastidores e do palco, do jeito que aconteceram. Toque numa foto para ampliar.</p>
+      <p class="chapeu">Portfólio real</p>
+      <h2 class="scramble">Trabalhos recentes</h2>
+      <p>Fotos reais dos bastidores e do palco, do jeito que aconteceram. Role para passear pela galeria e toque numa foto para ampliar.</p>
+      <div class="linha-ouro" aria-hidden="true"></div>
     </div>
 
-    <div class="galeria">
-      <figure class="foto foto-grande reveal"><img src="img/trabalho-02.jpg" alt="Thayná maquiando atleta Fitness Model Bikini no backstage" loading="lazy"><figcaption>Backstage — atleta Fitness Model Bikini</figcaption></figure>
-      <figure class="foto reveal"><img src="img/trabalho-05.jpg" alt="Close de maquiagem pronta em atleta Beach Model" loading="lazy"><figcaption>Make pronta — Beach Model</figcaption></figure>
-      <figure class="foto reveal"><img src="img/trabalho-04.jpg" alt="Atleta com troféu depois da competição, maquiagem intacta" loading="lazy"><figcaption>Depois do palco, com troféu — e a make no lugar</figcaption></figure>
-      <figure class="foto reveal"><img src="img/trabalho-08.jpg" alt="Close de maquiagem de palco em atleta de biquíni roxo" loading="lazy"><figcaption>Close da make de palco</figcaption></figure>
-      <figure class="foto foto-grande reveal"><img src="img/trabalho-09.jpg" alt="Atleta em pose no palco com maquiagem de competição" loading="lazy"><figcaption>No palco — categoria Bikini</figcaption></figure>
-      <figure class="foto reveal"><img src="img/trabalho-03.jpg" alt="Thayná ao lado de atleta já maquiada no backstage" loading="lazy"><figcaption>Com a atleta pronta, antes de subir</figcaption></figure>
-      <figure class="foto reveal"><img src="img/trabalho-11.jpg" alt="Atleta em pose no palco do Mr. Cabo Frio" loading="lazy"><figcaption>Mr. Cabo Frio — pose de frente</figcaption></figure>
-      <figure class="foto reveal"><img src="img/trabalho-12.jpg" alt="Atleta sorrindo no palco do Mr. Cabo Frio" loading="lazy"><figcaption>Mr. Cabo Frio — make visível sob a luz do palco</figcaption></figure>
-      <figure class="foto reveal"><img src="img/trabalho-06.jpg" alt="Thayná com atleta segurando troféu após a competição" loading="lazy"><figcaption>Com troféu na mão — Beach Model / Wellness</figcaption></figure>
-      <figure class="foto reveal"><img src="img/trabalho-10.jpg" alt="Atleta de costas em pose no palco" loading="lazy"><figcaption>Pose de costas — acabamento que aguenta o palco inteiro</figcaption></figure>
-      <figure class="foto foto-larga reveal"><img src="img/trabalho-13.jpg" alt="Atletas Bikini em pose no palco BRAFF" loading="lazy"><figcaption>Palco BRAFF — apresentação Bikini</figcaption></figure>
+    <div class="hscroll" id="hscroll">
+      <div class="hscroll-trilho" id="hscroll-trilho">
+        <figure class="foto foto-destaque"><div class="foto-moldura"><img src="img/trabalho-02.jpg" alt="Thayná maquiando atleta Fitness Model Bikini no backstage" loading="lazy"></div><figcaption>Backstage — atleta Fitness Model Bikini</figcaption></figure>
+        <figure class="foto"><div class="foto-moldura"><img src="img/trabalho-05.jpg" alt="Close de maquiagem pronta em atleta Beach Model" loading="lazy"></div><figcaption>Make pronta — Beach Model</figcaption></figure>
+        <figure class="foto"><div class="foto-moldura"><img src="img/trabalho-04.jpg" alt="Atleta com troféu depois da competição, maquiagem intacta" loading="lazy"></div><figcaption>Depois do palco, com troféu — e a make no lugar</figcaption></figure>
+        <figure class="foto"><div class="foto-moldura"><img src="img/trabalho-08.jpg" alt="Close de maquiagem de palco em atleta de biquíni roxo" loading="lazy"></div><figcaption>Close da make de palco</figcaption></figure>
+        <figure class="foto foto-destaque"><div class="foto-moldura"><img src="img/trabalho-09.jpg" alt="Atleta em pose no palco com maquiagem de competição" loading="lazy"></div><figcaption>No palco — categoria Bikini</figcaption></figure>
+        <figure class="foto"><div class="foto-moldura"><img src="img/trabalho-03.jpg" alt="Thayná ao lado de atleta já maquiada no backstage" loading="lazy"></div><figcaption>Com a atleta pronta, antes de subir</figcaption></figure>
+        <figure class="foto"><div class="foto-moldura"><img src="img/trabalho-11.jpg" alt="Atleta em pose no palco do Mr. Cabo Frio" loading="lazy"></div><figcaption>Mr. Cabo Frio — pose de frente</figcaption></figure>
+        <figure class="foto"><div class="foto-moldura"><img src="img/trabalho-12.jpg" alt="Atleta sorrindo no palco do Mr. Cabo Frio" loading="lazy"></div><figcaption>Mr. Cabo Frio — make visível sob a luz do palco</figcaption></figure>
+        <figure class="foto"><div class="foto-moldura"><img src="img/trabalho-06.jpg" alt="Thayná com atleta segurando troféu após a competição" loading="lazy"></div><figcaption>Com troféu na mão — Beach Model / Wellness</figcaption></figure>
+        <figure class="foto"><div class="foto-moldura"><img src="img/trabalho-10.jpg" alt="Atleta de costas em pose no palco" loading="lazy"></div><figcaption>Pose de costas — acabamento que aguenta o palco inteiro</figcaption></figure>
+        <figure class="foto foto-destaque"><div class="foto-moldura"><img src="img/trabalho-13.jpg" alt="Atletas Bikini em pose no palco BRAFF" loading="lazy"></div><figcaption>Palco BRAFF — apresentação Bikini</figcaption></figure>
+        <div class="hscroll-fim">
+          <p>Mais bastidores e resultados no Instagram</p>
+          <a class="btn magnetico" href="https://www.instagram.com/thaynacobomake/" target="_blank" rel="noopener">@thaynacobomake</a>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <p class="galeria-nota reveal">Mais bastidores e resultados no Instagram: <a href="https://www.instagram.com/thaynacobomake/" target="_blank" rel="noopener">@thaynacobomake</a></p>
+  <!-- TEXTO MASCARADO -->
+  <section class="mascara" aria-label="Make de palco">
+    <p class="mascara-palavra" id="mascara-palavra">PALCO</p>
+    <p class="mascara-sub reveal">Camadas finas, produtos de alta performance e acabamento feito para atravessar a apresentação inteira sob os holofotes.</p>
   </section>
 
   <!-- SERVIÇOS -->
   <section class="secao secao-servicos" id="servicos">
-    <div class="servicos-grade">
-      <div class="reveal">
-        <h2>Serviços</h2>
-        <p class="servicos-intro">Atendo a domicílio e levo todo o material. Os valores são passados na cotação, de acordo com o tipo de make, a data e o local — é só chamar no WhatsApp.</p>
+    <div class="aurora aurora-suave" aria-hidden="true"><i class="aurora-1"></i><i class="aurora-2"></i></div>
+    <div class="servicos-cabeca reveal">
+      <p class="chapeu">Atendimento a domicílio</p>
+      <h2 class="scramble">Serviços</h2>
+      <p class="servicos-intro">Levo todo o material até você. Os valores são passados na cotação, de acordo com o tipo de make, a data e o local. Passe o mouse ou toque num card para ver os detalhes.</p>
+      <div class="linha-ouro" aria-hidden="true"></div>
+    </div>
 
-        <div class="servico">
-          <div class="servico-topo"><h3>Make Express</h3><span>30–40 min</span></div>
-          <p>Pele leve, olhos suaves e batom ou gloss. Para o dia a dia, fotos rápidas e eventos simples.</p>
+    <div class="flip-grade">
+      <article class="flip reveal" tabindex="0" aria-label="Make Express, 30 a 40 minutos. Ative para ver detalhes.">
+        <div class="flip-interno">
+          <div class="flip-frente">
+            <img src="img/trabalho-05.jpg" alt="Close de maquiagem leve e pronta" loading="lazy">
+            <div class="flip-frente-texto"><h3>Make Express</h3><span>30–40 min</span></div>
+          </div>
+          <div class="flip-verso">
+            <h3>Make Express</h3><span class="flip-tempo">30–40 min</span>
+            <p>Pele leve, olhos suaves e batom ou gloss. Para o dia a dia, fotos rápidas e eventos simples.</p>
+            <a class="btn btn-pequeno magnetico" href="https://wa.me/5521979661048?text=Oi%2C%20Thayn%C3%A1!%20Quero%20uma%20cota%C3%A7%C3%A3o%20de%20Make%20Express." target="_blank" rel="noopener">Pedir cotação</a>
+          </div>
         </div>
-        <div class="servico">
-          <div class="servico-topo"><h3>Make Social</h3><span>50 min – 1h20</span></div>
-          <p>Pele elaborada, contorno e iluminação, olhos marcantes. Para festas, formaturas e eventos.</p>
-        </div>
-        <div class="servico">
-          <div class="servico-topo"><h3>Make Glam</h3><span>1h20 – 1h40</span></div>
-          <p>Produção completa, com glitter, pedrarias e cílios. Para noivas, debutantes, ensaios e ocasiões especiais.</p>
-        </div>
-        <div class="servico">
-          <div class="servico-topo"><h3>Campeonatos de fisiculturismo</h3><span>agenda aberta</span></div>
-          <p>Maquiagem de palco em camadas finas, feita para resistir à iluminação, ao calor e ao suor — incluindo pintura e bronzeamento corporal. Como eu digo para as atletas: <em>“Sua beleza merece método. Sua disciplina merece arte.”</em></p>
-        </div>
+      </article>
 
-        <a class="btn" href="https://wa.me/5521979661048?text=Oi%2C%20Thayn%C3%A1!%20Quero%20uma%20cota%C3%A7%C3%A3o%20de%20maquiagem." target="_blank" rel="noopener">Pedir cotação no WhatsApp</a>
-      </div>
-      <figure class="servicos-foto reveal">
-        <img src="img/social-09.jpg" alt="Maquiagem artística colorida feita pela Thayná" loading="lazy">
-        <figcaption>Make artística — produção completa</figcaption>
-      </figure>
+      <article class="flip reveal" tabindex="0" aria-label="Make Social, 50 minutos a 1 hora e 20. Ative para ver detalhes.">
+        <div class="flip-interno">
+          <div class="flip-frente">
+            <img src="img/social-09.jpg" alt="Maquiagem social elaborada feita pela Thayná" loading="lazy">
+            <div class="flip-frente-texto"><h3>Make Social</h3><span>50 min – 1h20</span></div>
+          </div>
+          <div class="flip-verso">
+            <h3>Make Social</h3><span class="flip-tempo">50 min – 1h20</span>
+            <p>Pele elaborada, contorno e iluminação, olhos marcantes. Para festas, formaturas e eventos.</p>
+            <a class="btn btn-pequeno magnetico" href="https://wa.me/5521979661048?text=Oi%2C%20Thayn%C3%A1!%20Quero%20uma%20cota%C3%A7%C3%A3o%20de%20Make%20Social." target="_blank" rel="noopener">Pedir cotação</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="flip reveal" tabindex="0" aria-label="Make Glam, 1 hora e 20 a 1 hora e 40. Ative para ver detalhes.">
+        <div class="flip-interno">
+          <div class="flip-frente">
+            <img src="img/trabalho-08.jpg" alt="Close de maquiagem glam de palco" loading="lazy">
+            <div class="flip-frente-texto"><h3>Make Glam</h3><span>1h20 – 1h40</span></div>
+          </div>
+          <div class="flip-verso">
+            <h3>Make Glam</h3><span class="flip-tempo">1h20 – 1h40</span>
+            <p>Produção completa, com glitter, pedrarias e cílios. Para noivas, debutantes, ensaios e ocasiões especiais.</p>
+            <a class="btn btn-pequeno magnetico" href="https://wa.me/5521979661048?text=Oi%2C%20Thayn%C3%A1!%20Quero%20uma%20cota%C3%A7%C3%A3o%20de%20Make%20Glam." target="_blank" rel="noopener">Pedir cotação</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="flip reveal" tabindex="0" aria-label="Campeonatos de fisiculturismo, agenda aberta. Ative para ver detalhes.">
+        <div class="flip-interno">
+          <div class="flip-frente">
+            <img src="img/trabalho-02.jpg" alt="Thayná maquiando atleta no backstage de campeonato" loading="lazy">
+            <div class="flip-frente-texto"><h3>Campeonatos</h3><span>agenda aberta</span></div>
+          </div>
+          <div class="flip-verso">
+            <h3>Campeonatos de fisiculturismo</h3><span class="flip-tempo">agenda aberta</span>
+            <p>Maquiagem de palco em camadas finas, para resistir à iluminação, ao calor e ao suor — incluindo pintura e bronzeamento corporal.</p>
+            <p class="flip-frase"><em>“Sua beleza merece método. Sua disciplina merece arte.”</em></p>
+            <a class="btn btn-pequeno magnetico" href="https://wa.me/5521979661048?text=Oi%2C%20Thayn%C3%A1!%20Quero%20uma%20cota%C3%A7%C3%A3o%20para%20campeonato%20de%20fisiculturismo." target="_blank" rel="noopener">Pedir cotação</a>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -110,42 +190,49 @@
   <section class="secao" id="sobre">
     <div class="sobre-grade">
       <figure class="sobre-foto reveal">
-        <img src="img/trabalho-07.jpg" alt="Retrato da Thayná Peck Cobo, maquiadora" loading="lazy">
+        <div class="parallax-moldura"><img class="parallax-img" src="img/trabalho-07.jpg" alt="Retrato da Thayná Peck Cobo, maquiadora" loading="lazy"></div>
+        <figcaption>Thayná Peck Cobo — maquiadora</figcaption>
       </figure>
-      <div class="reveal">
-        <h2>Oi, eu sou a Thayná</h2>
-        <p>Trabalho com maquiagem profissional a domicílio em São Gonçalo, Itaboraí, Niterói e Maricá. Levo todo o material até você — você só precisa estar pronta para sentar na cadeira.</p>
-        <p>Nos campeonatos de fisiculturismo, acompanho as atletas no backstage: preparo a pele em camadas finas, com produtos de alta performance, para a make atravessar a apresentação inteira sem derreter sob os holofotes. Já maquiei atletas no Champion (BRAFF), Mr. Cabo Frio, Mr. Saquarema e Mr. Petrópolis.</p>
-        <p>Fora do palco, faço make social, de debutante, de formatura, para ensaios fotográficos e noivas. O cuidado é o mesmo: pele bem preparada, acabamento bonito de perto e de longe, e uma make que dura a festa toda.</p>
-        <p class="sobre-assinatura">— Thayná Peck Cobo</p>
+      <div class="sobre-texto">
+        <div class="sobre-titulo-sticky reveal">
+          <p class="chapeu">Sobre</p>
+          <h2 class="scramble">Oi, eu sou a Thayná</h2>
+          <div class="linha-ouro" aria-hidden="true"></div>
+        </div>
+        <p class="reveal">Trabalho com maquiagem profissional a domicílio em São Gonçalo, Itaboraí, Niterói e Maricá. Levo todo o material até você — você só precisa estar pronta para sentar na cadeira.</p>
+        <p class="reveal">Nos campeonatos de fisiculturismo, acompanho as atletas no backstage: preparo a pele em camadas finas, com produtos de alta performance, para a make atravessar a apresentação inteira sem derreter sob os holofotes. Já maquiei atletas no Champion (BRAFF), Mr. Cabo Frio, Mr. Saquarema e Mr. Petrópolis.</p>
+        <p class="reveal">Fora do palco, faço make social, de debutante, de formatura, para ensaios fotográficos e noivas. O cuidado é o mesmo: pele bem preparada, acabamento bonito de perto e de longe, e uma make que dura a festa toda.</p>
+        <p class="sobre-assinatura reveal">— Thayná Peck Cobo</p>
       </div>
     </div>
   </section>
 
   <!-- DEPOIMENTOS -->
-  <section class="secao secao-depoimentos" id="depoimentos">
+  <section class="secao secao-depoimentos spotlight" id="depoimentos">
     <div class="secao-cabeca reveal">
-      <h2>Quem passou pela cadeira</h2>
+      <p class="chapeu chapeu-claro">Feedback real</p>
+      <h2 class="scramble">Quem passou pela cadeira</h2>
       <p>Mensagens reais de clientes e atletas, do destaque “Feedback” do Instagram.</p>
+      <div class="linha-ouro" aria-hidden="true"></div>
     </div>
     <div class="depoimentos">
-      <blockquote class="reveal">
+      <blockquote class="vidro reveal">
         <p>“Recomendo de olhos fechados. A make durou a noite toda.”</p>
         <cite>Carolina Marchitto</cite>
       </blockquote>
-      <blockquote class="reveal">
+      <blockquote class="vidro reveal">
         <p>“Era minha primeira competição e ela me deixou relaxada, com todo o carinho e cuidado. A maquiagem durou o dia inteiro — nem o suor tirou.”</p>
         <cite>Rapha Paula, atleta</cite>
       </blockquote>
-      <blockquote class="reveal">
+      <blockquote class="vidro reveal">
         <p>“Cheguei em casa e a maquiagem ainda estava impecável.”</p>
         <cite>Keli, top 2 na categoria</cite>
       </blockquote>
-      <blockquote class="reveal">
+      <blockquote class="vidro reveal">
         <p>“Trabalho impecável.”</p>
         <cite>Atleta top 1</cite>
       </blockquote>
-      <blockquote class="reveal">
+      <blockquote class="vidro reveal">
         <p>Confirmou presença de novo no ano seguinte, depois de competir maquiado por ela.</p>
         <cite>Allan Conrado, atleta</cite>
       </blockquote>
@@ -153,11 +240,14 @@
   </section>
 
   <!-- CTA FINAL -->
-  <section class="cta reveal">
-    <h2>Vamos marcar a sua make?</h2>
-    <p>Agenda aberta para atletas e para make social — as vagas de campeonato são limitadas. Me chama no WhatsApp, me conta a data e o tipo de evento, e eu te passo a cotação.</p>
-    <a class="btn btn-claro" href="https://wa.me/5521979661048?text=Oi%2C%20Thayn%C3%A1!%20Quero%20uma%20cota%C3%A7%C3%A3o%20de%20maquiagem." target="_blank" rel="noopener">WhatsApp (21) 97966-1048</a>
-    <p class="cta-cidades">Atendimento a domicílio em São Gonçalo, Itaboraí, Niterói e Maricá</p>
+  <section class="cta spotlight" id="contato">
+    <canvas class="particulas" data-particulas aria-hidden="true"></canvas>
+    <div class="cta-inner reveal">
+      <h2>Vamos marcar a sua make?</h2>
+      <p>Agenda aberta para atletas e para make social — as vagas de campeonato são limitadas. Me chama no WhatsApp, me conta a data e o tipo de evento, e eu te passo a cotação.</p>
+      <a class="btn btn-claro magnetico" href="https://wa.me/5521979661048?text=Oi%2C%20Thayn%C3%A1!%20Quero%20uma%20cota%C3%A7%C3%A3o%20de%20maquiagem." target="_blank" rel="noopener">WhatsApp (21) 97966-1048</a>
+      <p class="cta-cidades">Atendimento a domicílio em São Gonçalo, Itaboraí, Niterói e Maricá</p>
+    </div>
   </section>
 
 </main>
@@ -178,6 +268,8 @@
   <p id="lightbox-legenda"></p>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
